@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deeper Life Bible Church | Pastor W.F. Kumuyi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #3949ab;
+            --accent: #ffd700;
+            --accent-dark: #b8860b;
+            --white: #ffffff;
+            --light: #f5f5f5;
+            --dark: #0d1421;
+            --text: #333333;
+            --text-light: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 20, 33, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .logo-text h3 {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(13, 20, 33, 0.7), rgba(13, 20, 33, 0.8)), 
+                        url('https://dclm.org/wp-content/uploads/2021/08/event-sws.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-top: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        /* Pastor Section */
+        .pastor-section {
+            padding: 6rem 5%;
+            background: var(--white);
+            position: relative;
+        }
+
+        .pastor-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .pastor-image {
+            position: relative;
+        }
+
+        .pastor-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .pastor-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid var(--accent);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .pastor-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .pastor-content .title {
+            color: var(--accent-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .pastor-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .verse-box {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border-left: 5px solid var(--accent);
+        }
+
+        .verse-box p {
+            color: var(--white);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .verse-box span {
+            display: block;
+            margin-top: 0.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Gallery Sections */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .section-header .icon {
+            font-size: 3rem;
+            color: var(--accent-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Grid */
+        .gallery-section {
+            padding: 6rem 5%;
+        }
+
+        .gallery-section:nth-child(even) {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            height: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(13, 20, 33, 0.9));
+            padding: 2rem 1.5rem 1.5rem;
+            color: var(--white);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Church Structures */
+        .structures-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: var(--white);
+        }
+
+        .structures-section .section-header h2,
+        .structures-section .section-header p {
+            color: var(--white);
+        }
+
+        .structures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .structure-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+
+        .structure-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .structure-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .structure-info {
+            padding: 1.5rem;
+        }
+
+        .structure-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .structure-info p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 5%;
+            background: var(--accent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: var(--white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .lightbox-prev { left: 2rem; }
+        .lightbox-next { right: 2rem; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                transition: right 0.3s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h1 span {
+                font-size: 1.5rem;
+            }
+
+            .pastor-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pastor-image::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">DL</div>
+            <div class="logo-text">
+                <h3>Deeper Life</h3>
+                <span>Bible Church</span>
+            </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#pastor">Our Pastor</a></li>
+            <li><a href="#worship">Worship</a></li>
+            <li><a href="#praise">Praise</a></li>
+            <li><a href="#healing">Healing</a></li>
+            <li><a href="#breakthrough">Breakthrough</a></li>
+            <li><a href="#structures">Our Church</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">Welcome to Deeper Life</div>
+            <h1>
+                Deeper Life Bible Church
+                <span>Holiness Unto The Lord</span>
+            </h1>
+            <p>Experience the transforming power of God's Word under the leadership of Pastor W.F. Kumuyi. Join us in worship, praise, and the pursuit of deeper spiritual life.</p>
+            <div class="hero-buttons">
+                <a href="#worship" class="btn btn-primary">Join Our Services</a>
+                <a href="#pastor" class="btn btn-outline">Meet Our Pastor</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Pastor Section -->
+    <section class="pastor-section" id="pastor">
+        <div class="pastor-container fade-in">
+            <div class="pastor-image">
+                <img src="https://dclmcloud.s3.amazonaws.com/dclm.org/media/wf-kumuyi.jpg" alt="Pastor W.F. Kumuyi">
+            </div>
+            <div class="pastor-content">
+                <h2>Pastor W.F. Kumuyi</h2>
+                <span class="title">General Superintendent & Founder</span>
+                <p>Pastor William Folorunso Kumuyi is the founder and General Superintendent of the Deeper Christian Life Ministry. Born on June 6, 1941, he has dedicated his life to preaching the undiluted Word of God and leading millions to Christ.</p>
+                <p>Under his leadership, Deeper Life Bible Church has grown from a small Bible study group into a global ministry with millions of members across continents. His teachings emphasize holiness, righteousness, and the practical application of God's Word in daily living.</p>
+                <p>Known for his profound biblical knowledge, humility, and unwavering commitment to spiritual excellence, Pastor Kumuyi continues to inspire generations of believers to live a life of consecration and devotion to God.</p>
+                <div class="verse-box">
+                    <p>"But as for me, I will come into thy house in the multitude of thy mercy: and in thy fear will I worship toward thy holy temple."</p>
+                    <span>— Psalm 5:7</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 class="counter" data-target="50">0</h3>
+                <p>Years of Ministry</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="100">0</h3>
+                <p>Countries Reached</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="1000">0</h3>
+                <p>Branches Worldwide</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="1000000">0</h3>
+                <p>Lives Transformed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Worship Section -->
+    <section class="gallery-section" id="worship">
+        <div class="section-header fade-in">
+            <div class="icon"><i class="fas fa-praying-hands"></i></div>
+            <h2>Deep Worship</h2>
+            <p>Enter His gates with thanksgiving and His courts with praise</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://t4.ftcdn.net/jpg/06/05/64/79/360_F_605647934_XDGRAW2waV250Xm9Y0OCmJ6jixjvuNOn.jpg" alt="Worship">
+                <div class="gallery-overlay">
+                    <h3>Spirit-Led Worship</h3>
+                    <p>Drawing near to God in true worship</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://t4.ftcdn.net/jpg/02/52/08/03/360_F_252080354_N9RB1wU8lymeE3wC2VZFHSFK6GEdIDgV.jpg" alt="Worship">
+                <div class="gallery-overlay">
+                    <h3>Heavenly Atmosphere</h3>
+                    <p>Where the Spirit of the Lord is, there is liberty</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://www.shutterstock.com/image-photo/christian-worship-praise-god-ready-600nw-2350303105.jpg" alt="Worship">
+                <div class="gallery-overlay">
+                    <h3>Corporate Worship</h3>
+                    <p>One voice, one heart, one accord</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Praise Section -->
+    <section class="gallery-section" id="praise">
+        <div class="section-header fade-in">
+            <div class="icon"><i class="fas fa-music"></i></div>
+            <h2>Deep Praise</h2>
+            <p>Let everything that has breath praise the Lord</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://beautifulday.com.ng/wp-content/uploads/2023/08/kumuyi.jpg" alt="Praise">
+                <div class="gallery-overlay">
+                    <h3>Joyful Praise</h3>
+                    <p>Rejoicing in the presence of the Lord</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://dclm.org/wp-content/uploads/2021/08/event-sws.jpg" alt="Praise">
+                <div class="gallery-overlay">
+                    <h3>Congregational Praise</h3>
+                    <p>Lifting holy hands in adoration</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://cdn.guardian.ng/wp-content/uploads/2018/04/Deeperlife.jpg" alt="Praise">
+                <div class="gallery-overlay">
+                    <h3>Heavenly Choir</h3>
+                    <p>Melodies from the heart of worshippers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Healing Section -->
+    <section class="gallery-section" id="healing">
+        <div class="section-header fade-in">
+            <div class="icon"><i class="fas fa-heartbeat"></i></div>
+            <h2>Divine Healing</h2>
+            <p>By His stripes, we are healed</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://cdn.guardian.ng/wp-content/uploads/2018/04/Deeper-life.jpg" alt="Healing">
+                <div class="gallery-overlay">
+                    <h3>Miracle Healing Service</h3>
+                    <p>The Great Physician is still in the business of healing</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://dclm.org/wp-content/uploads/2021/08/event-sws-200x133.jpg" alt="Healing">
+                <div class="gallery-overlay">
+                    <h3>Faith for Healing</h3>
+                    <p>Believing God for supernatural restoration</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://www.nairaland.com/attachments/5699690_1877316img96198347514933jpegjpeg19ef6f029c4f31b64d0af41234367d9c_jpegfcbd95bc17cc392574c4b00f784a7263" alt="Healing">
+                <div class="gallery-overlay">
+                    <h3>Testimonies of Healing</h3>
+                    <p>God's power manifested in the lives of His people</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breakthrough Section -->
+    <section class="gallery-section" id="breakthrough">
+        <div class="section-header fade-in">
+            <div class="icon"><i class="fas fa-star"></i></div>
+            <h2>Breakthroughs & Dance</h2>
+            <p>The Lord has done great things for us, and we are glad</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://cdn.guardian.ng/wp-content/uploads/2018/04/Deeperlife.jpg" alt="Breakthrough">
+                <div class="gallery-overlay">
+                    <h3>Victory Dance</h3>
+                    <p>Dancing before the Lord in victory</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://dclm.org/wp-content/uploads/2021/08/event-sws.jpg" alt="Breakthrough">
+                <div class="gallery-overlay">
+                    <h3>Breakthrough Celebration</h3>
+                    <p>Rejoicing in the Lord's faithfulness</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://beautifulday.com.ng/wp-content/uploads/2023/08/kumuyi.jpg" alt="Breakthrough">
+                <div class="gallery-overlay">
+                    <h3>Joy Unspeakable</h3>
+                    <p>Full of glory and the joy of salvation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Church Structures -->
+    <section class="structures-section" id="structures">
+        <div class="section-header fade-in">
+            <div class="icon" style="color: var(--accent);"><i class="fas fa-church"></i></div>
+            <h2>Our Church Structures</h2>
+            <p>Beautiful sanctuaries built for the glory of God</p>
+        </div>
+        <div class="structures-grid">
+            <div class="structure-card fade-in">
+                <img src="https://cdn.guardian.ng/wp-content/uploads/2018/04/Deeperlife.jpg" alt="Deeper Life HQ">
+                <div class="structure-info">
+                    <h3>International Headquarters</h3>
+                    <p>The magnificent 30,000-capacity auditorium in Lagos, Nigeria, serving as the global headquarters of Deeper Life Bible Church.</p>
+                </div>
+            </div>
+            <div class="structure-card fade-in">
+                <img src="https://cdn.guardian.ng/wp-content/uploads/2018/04/Deeper-life.jpg" alt="Church Building">
+                <div class="structure-info">
+                    <h3>Regional Campuses</h3>
+                    <p>State-of-the-art worship centers across Nigeria and beyond, designed to accommodate thousands of worshippers.</p>
+                </div>
+            </div>
+            <div class="structure-card fade-in">
+                <img src="https://www.nairaland.com/attachments/5699690_1877316img96198347514933jpegjpeg19ef6f029c4f31b64d0af41234367d9c_jpegfcbd95bc17cc392574c4b00f784a7263" alt="Church Structure">
+                <div class="structure-info">
+                    <h3>Global Branches</h3>
+                    <p>Beautiful church structures in over 100 countries, bringing the message of holiness to every corner of the earth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <button class="lightbox-nav lightbox-prev" onclick="changeImage(-1)"><i class="fas fa-chevron-left"></i></button>
+        <img src="" alt="Lightbox Image" id="lightboxImg">
+        <button class="lightbox-nav lightbox-next" onclick="changeImage(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>About Deeper Life</h4>
+                <p>Deeper Life Bible Church is committed to preaching the undiluted Word of God and raising a generation of believers who will live holy and righteous lives.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a><br>
+                <a href="#pastor">Our Pastor</a><br>
+                <a href="#worship">Services</a><br>
+                <a href="#structures">Branches</a><br>
+                <a href="#">Give Online</a>
+            </div>
+            <div class="footer-col">
+                <h4>Service Times</h4>
+                <p>Sunday Worship: 8:00 AM & 10:00 AM</p>
+                <p>Thursday Bible Study: 5:00 PM</p>
+                <p>Saturday Workers' Meeting: 4:00 PM</p>
+                <p>Special Programs: As Announced</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Deeper Life Bible Church HQ, Lagos, Nigeria</p>
+                <p><i class="fas fa-phone"></i> +234 1 234 5678</p>
+                <p><i class="fas fa-envelope"></i> info@deeperlife.org</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Deeper Life Bible Church. All Rights Reserved. | Holiness Unto The Lord</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Fade In Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    if (target >= 1000000) {
+                        counter.innerText = (target / 1000000).toFixed(0) + 'M+';
+                    } else if (target >= 1000) {
+                        counter.innerText = (target / 1000).toFixed(0) + 'K+';
+                    } else {
+                        counter.innerText = target + '+';
+                    }
+                }
+            });
+        };
+
+        const statsSection = document.querySelector('.stats-section');
+        let counted = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counted) {
+                    animateCounters();
+                    counted = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(statsSection);
+
+        // Lightbox
+        let currentImageIndex = 0;
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            lightboxImg.src = img.src;
+            
+            // Find current index
+            galleryItems.forEach((item, index) => {
+                if (item.src === img.src) {
+                    currentImageIndex = index;
+                }
+            });
+            
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            
+            if (currentImageIndex < 0) {
+                currentImageIndex = galleryItems.length - 1;
+            } else if (currentImageIndex >= galleryItems.length) {
+                currentImageIndex = 0;
+            }
+            
+            lightboxImg.src = galleryItems[currentImageIndex].src;
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                if (lightbox.classList.contains('active')) changeImage(-1);
+            } else if (e.key === 'ArrowRight') {
+                if (lightbox.classList.contains('active')) changeImage(1);
+            }
+        });
+
+        // Close lightbox when clicking outside image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
